@@ -1,15 +1,17 @@
 import { supabase } from "@/integrations/supabase/client";
 import { queryOptions } from "@tanstack/react-query";
+import { activeModules } from "./module-archive";
 
 export const modulesQO = queryOptions({
   queryKey: ["modules"],
   queryFn: async () => {
     const { data, error } = await supabase
       .from("modules")
-      .select("*, assignments(id,title,platform,points,requires_github,status,est_minutes,difficulty)")
+      .select("*, assignments(id,title,platform,points,requires_github,status,est_minutes,difficulty,retired_at)")
       .order("order_index");
     if (error) throw error;
-    return data ?? [];
+    // Retired modules and activities stay stored but are hidden from the course.
+    return activeModules(data ?? []);
   },
 });
 

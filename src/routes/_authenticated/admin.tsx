@@ -11,6 +11,7 @@ import { Github, ExternalLink, User, Sheet, Download, RefreshCw } from "lucide-r
 import { syncProgressSheet } from "@/lib/progress-sheet.functions";
 import { SubmissionEvidence } from "@/components/SubmissionEvidence";
 import { grantAdminAccess } from "@/lib/admin-roles.functions";
+import { ModuleArchivePanel } from "@/components/ModuleArchivePanel";
 
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 function AdminPage() {
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const { previewAsStudent } = useAuth();
+  const { previewAsStudent, actualIsAdmin } = useAuth();
   const [statusFilter, setStatusFilter] = useState<"submitted" | "approved" | "revision_requested" | "all">("submitted");
 
   useEffect(() => {
@@ -73,6 +74,7 @@ function AdminPage() {
       <AccessRequests />
       <ManageAdmins />
       <ProgressSheetPanel />
+      {actualIsAdmin && <ModuleArchivePanel />}
       <h2 className="text-3xl font-display font-semibold mt-10">Submission review</h2>
 
       <div className="mt-4 flex gap-2 text-sm">

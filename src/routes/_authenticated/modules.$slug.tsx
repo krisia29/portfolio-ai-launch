@@ -29,7 +29,7 @@ function ModuleDetail() {
 
   const isGlossary = module.slug === "glossary";
   const assignments = (module.assignments ?? [])
-    .filter((a: any) => a.status === "published")
+    .filter((a: any) => a.status === "published" && !a.retired_at)
     .sort((a: any, b: any) => String(a.created_at).localeCompare(String(b.created_at)));
 
   return (
@@ -45,6 +45,11 @@ function ModuleDetail() {
         {!isGlossary && <PlatformLogo platform={module.platform} size={128} className="!w-14 !h-14" />}
         <h1 className="text-3xl font-display font-semibold">{module.title}</h1>
       </div>
+      {module.retired_at && (
+        <p className="mt-3 rounded-lg border bg-muted/40 p-3 text-sm">
+          This module has been retired and is no longer part of the course. Work already submitted for it is still saved.
+        </p>
+      )}
       {module.description && <p className="text-muted-foreground mt-2">{module.description}</p>}
       {module.official_url && (
         <a href={module.official_url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm text-primary hover:underline">

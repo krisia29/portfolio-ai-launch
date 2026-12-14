@@ -132,6 +132,7 @@ export type Database = {
           readme_template_md: string | null
           reflection_questions: Json | null
           requires_github: boolean
+          retired_at: string | null
           rubric: Json | null
           skills: string[] | null
           status: Database["public"]["Enums"]["assignment_status"]
@@ -156,6 +157,7 @@ export type Database = {
           readme_template_md?: string | null
           reflection_questions?: Json | null
           requires_github?: boolean
+          retired_at?: string | null
           rubric?: Json | null
           skills?: string[] | null
           status?: Database["public"]["Enums"]["assignment_status"]
@@ -179,6 +181,7 @@ export type Database = {
           readme_template_md?: string | null
           reflection_questions?: Json | null
           requires_github?: boolean
+          retired_at?: string | null
           rubric?: Json | null
           skills?: string[] | null
           status?: Database["public"]["Enums"]["assignment_status"]
@@ -448,6 +451,7 @@ export type Database = {
           order_index: number
           platform: string | null
           prereq_module_id: string | null
+          retired_at: string | null
           slug: string
           title: string
         }
@@ -460,6 +464,7 @@ export type Database = {
           order_index: number
           platform?: string | null
           prereq_module_id?: string | null
+          retired_at?: string | null
           slug: string
           title: string
         }
@@ -471,6 +476,7 @@ export type Database = {
           order_index?: number
           platform?: string | null
           prereq_module_id?: string | null
+          retired_at?: string | null
           slug?: string
           title?: string
         }
@@ -653,10 +659,16 @@ export type Database = {
       submissions: {
         Row: {
           assignment_id: string
+          assignment_platform: string | null
+          assignment_title: string | null
           class_id: string | null
+          cohort: string | null
           featured: boolean
           feedback_md: string | null
           id: string
+          module_order: number | null
+          module_title: string | null
+          points_possible: number | null
           reflection_md: string | null
           reviewed_at: string | null
           reviewed_by: string | null
@@ -668,10 +680,16 @@ export type Database = {
         ComputedFields: never
         Insert: {
           assignment_id: string
+          assignment_platform?: string | null
+          assignment_title?: string | null
           class_id?: string | null
+          cohort?: string | null
           featured?: boolean
           feedback_md?: string | null
           id?: string
+          module_order?: number | null
+          module_title?: string | null
+          points_possible?: number | null
           reflection_md?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
@@ -682,10 +700,16 @@ export type Database = {
         }
         Update: {
           assignment_id?: string
+          assignment_platform?: string | null
+          assignment_title?: string | null
           class_id?: string | null
+          cohort?: string | null
           featured?: boolean
           feedback_md?: string | null
           id?: string
+          module_order?: number | null
+          module_title?: string | null
+          points_possible?: number | null
           reflection_md?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
@@ -856,7 +880,18 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      submission_archive_groups: {
+        Row: {
+          cohort: string | null
+          module_order: number | null
+          module_retired: boolean | null
+          module_title: string | null
+          student_count: number | null
+          submission_count: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never

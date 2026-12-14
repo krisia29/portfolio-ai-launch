@@ -15,6 +15,13 @@
       "when": 1794507554744,
       "tag": "0001_scope_signed_in_reads_to_approved",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797282772658,
+      "tag": "0002_module_retirement_and_submission_archive",
+      "breakpoints": true
     }
   ]
 }

@@ -2,6 +2,8 @@
  * Server-only helpers that push student submissions into a single
  * Google Sheet. All Google calls go through the Lovable connector gateway.
  */
+import { moduleStatus } from "./module-archive";
+
 const GATEWAY = "https://connector-gateway.lovable.dev/google_sheets/v4";
 const SHEET_TITLE = "Tech Pathways Academy — Student Progress";
 const TAB = "Progress";
@@ -14,7 +16,9 @@ export const HEADERS = [
   "Student",
   "Email",
   "GitHub",
+  "Cohort",
   "Module",
+  "Module status",
   "Assignment",
   "Platform",
   "Points possible",
@@ -99,7 +103,7 @@ export async function syncApprovedProgress() {
   const { data: subs, error } = await supabaseAdmin
     .from("submissions")
     .select(
-      "id, student_id, assignment_id, status, score, reflection_md, submitted_at, reviewed_at, assignments(title, platform, points, modules(title, order_index)), submission_artifacts(kind, url, file_path)",
+      "id, student_id, assignment_id, status, score, reflection_md, submitted_at, reviewed_at, cohort, module_title, module_order, assignment_title, assignment_platform, points_possible, assignments(title, platform, points, retired_at, modules(title, order_index, retired_at)), submission_artifacts(kind, url, file_path)",
     )
     .neq("status", "draft")
     .order("submitted_at", { ascending: true });
@@ -161,10 +165,13 @@ export async function syncApprovedProgress() {
         p.display_name ?? "",
         p.email ?? "",
         p.github_username ? `@${p.github_username}` : "",
-        mod ? `${mod.order_index}. ${mod.title}` : "",
-        s.assignments?.title ?? "",
-        s.assignments?.platform ?? "",
-        s.assignments?.points ?? "",
+        s.cohort ?? "",
+        // The names stamped on the submission win, so old work stays under its original module.
+        s.module_title ? `${s.module_order}. ${s.module_title}` : mod ? `${mod.order_index}. ${mod.title}` : "",
+        moduleStatus(mod?.retired_at, s.assignments?.retired_at),
+        s.assignment_title ?? s.assignments?.title ?? "",
+        s.assignment_platform ?? s.assignments?.platform ?? "",
+        s.points_possible ?? s.assignments?.points ?? "",
         s.score ?? "",
         s.status ?? "",
         s.submitted_at ? new Date(s.submitted_at).toISOString() : "",

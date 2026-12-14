@@ -28,7 +28,7 @@ function SubmissionPage() {
     queryFn: async () => {
       const { data: s, error } = await supabase
         .from("submissions")
-        .select("*, assignments(title,points,platform,modules(title)), submission_artifacts(*)")
+        .select("*, assignments(title,points,platform,retired_at,modules(title,retired_at)), submission_artifacts(*)")
         .eq("id", id)
         .maybeSingle();
       if (error) throw error;
@@ -53,15 +53,17 @@ function SubmissionPage() {
     <div className="mx-auto max-w-3xl px-4 py-8">
       {isStaff && <Link to="/admin" className="text-sm text-primary hover:underline">← Back to review</Link>}
       <div className="mt-3 text-xs text-muted-foreground">
-        {data.assignments?.modules?.title} · {data.assignments?.platform}
+        {data.module_title ?? data.assignments?.modules?.title} · {data.assignment_platform ?? data.assignments?.platform}
+        {data.cohort ? ` · ${data.cohort}` : ""}
+        {(data.assignments?.retired_at || data.assignments?.modules?.retired_at) && " · Retired module"}
       </div>
-      <h1 className="text-2xl font-display font-semibold">{data.assignments?.title}</h1>
+      <h1 className="text-2xl font-display font-semibold">{data.assignment_title ?? data.assignments?.title}</h1>
       <div className="text-sm text-muted-foreground mt-1">
         {data.profile?.display_name ?? "Student"} {data.profile?.email ? `· ${data.profile.email}` : ""}
       </div>
       <div className="text-sm mt-2">
         Status: <span className="font-medium">{String(data.status).replace("_", " ")}</span>
-        {data.score != null && <> · Score {data.score}/{data.assignments?.points}</>}
+        {data.score != null && <> · Score {data.score}/{data.points_possible ?? data.assignments?.points}</>}
         {" · "}Submitted {new Date(data.submitted_at).toLocaleString()}
       </div>
       <div className="mt-3 flex gap-2 flex-wrap text-xs">
