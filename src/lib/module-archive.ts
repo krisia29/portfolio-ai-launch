@@ -16,6 +16,22 @@ export function activeModules<A extends Retirable, M extends Retirable & { assig
     .map((m) => ({ ...m, assignments: (m.assignments ?? []).filter((a) => !a.retired_at) }));
 }
 
+/** Course progress counts each active, published activity once; archived work stays in submission totals. */
+export function courseProgress(
+  modules: readonly (Retirable & { assignments?: (Retirable & { id: string; status: string })[] | null })[],
+  submissions: readonly { assignment_id: string; status: string }[],
+) {
+  const activityIds = new Set(activeModules(modules).flatMap((m) =>
+    (m.assignments ?? []).filter((a) => a.status === "published").map((a) => a.id),
+  ));
+  const approvedIds = new Set(submissions
+    .filter((s) => s.status === "approved" && activityIds.has(s.assignment_id))
+    .map((s) => s.assignment_id));
+  const total = activityIds.size;
+  const approved = approvedIds.size;
+  return { total, approved, percent: total ? Math.round(approved / total * 100) : 0 };
+}
+
 /** Report label for a submission's module. */
 export function moduleStatus(moduleRetiredAt?: string | null, activityRetiredAt?: string | null) {
   return moduleRetiredAt || activityRetiredAt ? "Retired" : "Current";

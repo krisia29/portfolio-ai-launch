@@ -8,8 +8,17 @@ import { Link } from "@tanstack/react-router";
 import { Github, GraduationCap, CheckCircle2, Clock, Sparkles } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { courseProgress } from "@/lib/module-archive";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  head: () => ({ meta: [
+    { title: "Dashboard | Tech Pathways Academy" },
+    { name: "description", content: "View your Tech Pathways Academy course progress and submissions." },
+    { property: "og:title", content: "Dashboard | Tech Pathways Academy" },
+    { property: "og:description", content: "View your Tech Pathways Academy course progress and submissions." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Dashboard,
 });
 
@@ -41,12 +50,11 @@ function StudentDash({ userId }: { userId: string }) {
   
   const profile = useQuery(meProfileQO(userId));
 
-  const totalAssignments = (modules.data ?? []).reduce((n, m: any) => n + (m.assignments?.filter((a: any) => a.status === "published").length ?? 0), 0);
+  const progress = courseProgress(modules.data ?? [], subs.data ?? []);
   const approved = (subs.data ?? []).filter((s: any) => s.status === "approved").length;
   const submitted = (subs.data ?? []).length;
   const reposApproved = (subs.data ?? []).filter((s: any) => s.status === "approved" && s.github_repo_snapshots?.repo_name).length;
   const liveSites = (subs.data ?? []).filter((s: any) => s.submission_artifacts?.some((a: any) => a.kind === "github_pages" || a.kind === "live_url" || a.kind === "replit")).length;
-  const progressPct = totalAssignments ? Math.round((approved / totalAssignments) * 100) : 0;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -58,7 +66,7 @@ function StudentDash({ userId }: { userId: string }) {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-        <StatCard label="Progress" value={`${progressPct}%`} hint={`${approved}/${totalAssignments} approved`} icon={<GraduationCap className="w-4 h-4 text-primary" />} />
+        <StatCard label="Progress" value={`${progress.percent}%`} hint={`${progress.approved}/${progress.total} approved`} icon={<GraduationCap className="w-4 h-4 text-primary" />} />
         <StatCard label="Submissions" value={submitted} hint={`${approved} approved`} icon={<CheckCircle2 className="w-4 h-4 text-success" />} />
         <StatCard label="GitHub repos" value={reposApproved} hint="Verified in portfolio" icon={<Github className="w-4 h-4" />} />
         <StatCard label="Live sites / apps" value={liveSites} hint="Deployed projects" icon={<Sparkles className="w-4 h-4 text-primary" />} />
