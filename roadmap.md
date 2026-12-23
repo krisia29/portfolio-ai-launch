@@ -8,3 +8,4 @@
 - [x] Archive system: retire modules/activities, stamped submissions, deletion block, admin archive page, report columns.
 - [x] Replace Module 2 planning lesson with the supplied Claude lesson and final evidence checkpoint; verify prompts and unchanged student records.
 - [x] Replace only ChatGPT platform references in Module 2's concept-document and user-persona activities, as approved; verify all three activities in the preview.
+- [x] Replace only Module 2's App Concept Document with the supplied wording, matching Claude prompt and final evidence checkpoint; verify existing student work is unchanged.

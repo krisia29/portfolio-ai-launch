@@ -124,50 +124,7 @@ export const STEP_MOCKUPS: Record<string, Record<number, StepMockup>> = {
       ],
     },
   },
-  "0964a68b-b18d-4dc6-ba54-dfc59aab920a": {
-    0: {
-      app: "GitHub",
-      url: "github.com/your-username/my-first-repo",
-      caption: "Open the files you saved in earlier weeks.",
-      blocks: [
-        {
-          type: "list",
-          label: "Your repository files",
-          items: [
-            { title: "app-ideas.pdf", sub: "Week 2" },
-            { title: "user-personas.pdf", sub: "Week 2" },
-            { title: "README.md", sub: "Updated" },
-          ],
-        },
-      ],
-    },
-    1: {
-      app: "Claude",
-      url: "claude.ai",
-      caption: "Ask for help turning your notes into a concept document.",
-      blocks: [
-        { type: "prompt", value: "Help me write an app concept document with: the problem, who it helps, and 5 main features." },
-      ],
-    },
-    2: {
-      app: "Google Docs",
-      url: "docs.google.com",
-      caption: "Your concept document structure.",
-      blocks: [
-        { type: "heading", text: "App Concept Document" },
-        {
-          type: "checks",
-          label: "Sections to include:",
-          items: [
-            { text: "App name and one-sentence description", checked: true },
-            { text: "The problem it solves", checked: true },
-            { text: "Who it helps", checked: true },
-            { text: "Five main features", checked: true },
-          ],
-        },
-      ],
-    },
-  },
+  // Module 2 concept-document prompts use Markdown's scoped Claude preview.
 
   // ────────────────────────── Module 3 · Claude ──────────────────────────
   "eb5d0e96-4cda-4230-8553-eac388ec9062": {
