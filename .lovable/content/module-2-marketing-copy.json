@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "objective": "Use Claude to create professional marketing text that introduces your app to future users.",
+  "overview": "Even the best app needs clear communication. Marketing copy is the text used to explain what a product does and why someone should use it.\nIn this assignment, you will use Claude to create the first marketing materials for your app. These descriptions will be used later when you build your marketing website in Lovable and your presentation in Gamma.",
+  "estimatedTime": "45–60 minutes",
+  "platform": "Claude",
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Step 1 — Gather Your Documents",
+      "body": "1. Open the following documents: Week2_UserPersonas & Week2_AppConcept\n2. Open Claude and start a new conversation. Paste both documents into the chat.\n3. Before hitting submit, paste following prompt with the documents.\n\n#### PROMPT\n\n```text\nPretend you are a marketing writer.\nCreate the following for my mobile app:\n• A memorable app slogan\n• A one-sentence elevator pitch\n• A short app description (about 100 words)\n• Five key benefits for users\n• A call-to-action encouraging people to try the app\n```"
+    },
+    {
+      "id": "step-4",
+      "title": "Step 4 — Create Your Marketing Document",
+      "body": "4. Create a new document and copy the following sections:\n   - App Name\n   - Tagline\n   - Elevator Pitch\n   - App Description\n   - Five Benefits\n   - Call-to-Action\n5. Make any edits needed so it reflects your original app idea.\n6. Save your document as: App_Marketing_Copy and save to your repository.",
+      "evidence": {
+        "title": "Upload Evidence",
+        "required": true,
+        "optional": false,
+        "acceptedFiles": [
+          "png",
+          "jpg",
+          "jpeg",
+          "pdf",
+          "docx",
+          "pptx",
+          "zip"
+        ],
+        "allowLinks": true,
+        "maxFiles": 5,
+        "maxSizeMb": 50
+      }
+    }
+  ]
+}
