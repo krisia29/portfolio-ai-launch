@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "objective": "Use Claude to generate and evaluate three different AI-powered mobile app ideas before selecting one idea to develop throughout the remainder of the course.",
+  "overview": "Every successful app begins with a strong idea. In this assignment, you will use Claude as a brainstorming partner to help you think creatively.\nInstead of choosing the first idea that comes to mind, you will generate three possible AI-powered mobile apps. You will compare each idea and decide which one has the most potential. This app will become your semester-long project and will be improved in every future assignment.",
+  "estimatedTime": "45–60 minutes",
+  "estimatedMinutes": 60,
+  "platform": "Claude",
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Step 1 — Open Claude.",
+      "body": "1. Go to claude.ai.\n2. Create a free account."
+    },
+    {
+      "id": "step-2",
+      "title": "Step 2 — Start a New Chat",
+      "body": "1. Once signed in, select New Chat.\n2. Copy and paste the prompt below and click Enter to generate.\n\n```text\nI want to design an AI-powered mobile app for a school project.\nPlease generate three different app ideas relating to [insert theme]\nFor each idea include:\n- App name\n- Problem it solves\n- Who would use it\n- How AI helps users\n- Three main features\n- Why people would find it useful\nKeep the explanations simple enough for a high school student.\n```"
+    },
+    {
+      "id": "step-3",
+      "title": "Step 3 — Carefully read all three ideas and consider the following:",
+      "body": "- Which idea sounds the most interesting?\n- Which idea would be fun to build?\n- Which idea could help real people?\n- Which idea has features you understand?"
+    },
+    {
+      "id": "step-5",
+      "title": "Step 4 — Ask Claude to Compare the Ideas",
+      "body": "1. Copy and paste the following prompt.\n\n```text\nPlease compare these three app ideas. Tell me:\n- The strengths of each idea\n- The weaknesses of each idea\n- Which idea would be easiest for a beginner to build\nExplain your reasoning in simple language.\n```\n\n2. Read Claude’s comparison and decide which will be your final app idea.\nRemember: There is no \"correct\" answer. Choose the idea you are most excited to continue developing."
+    },
+    {
+      "id": "step-6",
+      "title": "Step 5 — Choose Your Final App Idea",
+      "body": "1. Open a Word document and create the following headings:\n   - My Final App Idea\n   - App Name\n   - Problem My App Solves\n   - Who Will Use My App\n   - Why I Chose This Idea\n2. Write 2–3 sentences for each section and save. Save the document as: Week2_App Idea"
+    },
+    {
+      "id": "step-7",
+      "title": "Step 6 — Upload to GitHub",
+      "body": "Next, upload this document to the same GitHub repository you created during Week 1.\n\nIf you need a reminder of how to upload a file:\n\n1. Open your GitHub repository in your web browser.\n2. Click Add file.\n3. Select Upload files.\n4. Drag your document into the upload area or click Choose your files to select it from your computer.\n5. Scroll to the bottom of the page.\n6. In the Commit changes section, type a short description such as Week 2 Assignment App Idea.\n7. Click Commit changes to save the file to your repository.",
+      "evidence": {
+        "title": "Upload Evidence",
+        "required": true,
+        "optional": false,
+        "acceptedFiles": [
+          "png",
+          "jpg",
+          "jpeg",
+          "pdf",
+          "docx",
+          "pptx",
+          "zip"
+        ],
+        "allowLinks": true,
+        "maxFiles": 5,
+        "maxSizeMb": 50
+      }
+    }
+  ]
+}

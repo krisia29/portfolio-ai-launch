@@ -87,60 +87,12 @@ export const STEP_MOCKUPS: Record<string, Record<number, StepMockup>> = {
     },
   },
 
-  // ────────────────────── Module 2 · ChatGPT planning ──────────────────────
-  "aa841efa-0f07-4d48-81eb-41a3d7c41ec3": {
-    1: {
-      app: "ChatGPT",
-      url: "chatgpt.com",
-      caption: "Start a new chat and paste your prompt.",
-      blocks: [
-        { type: "heading", text: "New chat" },
-        {
-          type: "prompt",
-          value: "I want to design an AI-powered mobile app for a school project.\n\nPlease generate three different app ideas.\n\nFor each idea include:\n\nApp name\nProblem it solves\nWho would use it\nHow AI helps users\nThree main features\nWhy people would find it useful\n\nKeep the explanations simple enough for a high school student.",
-        },
-      ],
-    },
-    2: {
-      app: "ChatGPT",
-      url: "chatgpt.com",
-      caption: "Read all three ideas before choosing one.",
-      blocks: [
-        {
-          type: "chat",
-          messages: [
-            { role: "user", text: "Give me 3 mobile app ideas that help high school students." },
-            {
-              role: "ai",
-              text: "1. StudyBuddy — matches students for study sessions.\n2. ClubFinder — helps students discover clubs and activities.\n3. HomeworkTimer — breaks assignments into timed focus blocks.",
-            },
-          ],
-        },
-      ],
-    },
-    4: {
-      app: "ChatGPT",
-      url: "chatgpt.com",
-      caption: "Ask ChatGPT to compare your ideas side by side.",
-      blocks: [
-        { type: "prompt", value: "Compare these 3 app ideas: who they help, how hard they'd be to build, and why they matter." },
-        {
-          type: "table",
-          columns: ["Idea", "Who it helps", "Difficulty"],
-          rows: [
-            ["StudyBuddy", "Students studying alone", "Medium"],
-            ["ClubFinder", "New students", "Easy"],
-            ["HomeworkTimer", "Students who procrastinate", "Easy"],
-          ],
-        },
-      ],
-    },
-  },
+  // Module 2 planning prompts use Markdown's scoped Claude preview.
   "43f9105c-64bf-49c4-a514-f812be001819": {
     0: {
-      app: "ChatGPT",
-      url: "chatgpt.com",
-      caption: "Ask ChatGPT to help build your user personas.",
+      app: "Claude",
+      url: "claude.ai",
+      caption: "Ask Claude to help build your user personas.",
       blocks: [
         { type: "prompt", value: "Create 2 user personas for my app idea. Include goals, challenges, and why they'd use it." },
       ],
@@ -190,8 +142,8 @@ export const STEP_MOCKUPS: Record<string, Record<number, StepMockup>> = {
       ],
     },
     1: {
-      app: "ChatGPT",
-      url: "chatgpt.com",
+      app: "Claude",
+      url: "claude.ai",
       caption: "Ask for help turning your notes into a concept document.",
       blocks: [
         { type: "prompt", value: "Help me write an app concept document with: the problem, who it helps, and 5 main features." },

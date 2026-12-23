@@ -6,3 +6,5 @@
 - [x] Replace only Module 8 Team Marketing Challenge Pt2 with the supplied features/screenshots activity, matching prompt previews and upload checkpoint; verify submitted work remains unchanged.
 - [x] Replace only the final Module 8 team activity with the supplied Polish the Website instructions, matching visual prompts and checkpoints; verify existing submissions remain unchanged.- [x] Frozen backup export of all submissions before next-cohort revisions.
 - [x] Archive system: retire modules/activities, stamped submissions, deletion block, admin archive page, report columns.
+- [x] Replace Module 2 planning lesson with the supplied Claude lesson and final evidence checkpoint; verify prompts and unchanged student records.
+- [x] Replace only ChatGPT platform references in Module 2's concept-document and user-persona activities, as approved; verify all three activities in the preview.
